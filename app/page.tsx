@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     images: ['/images/og-cover.jpg'],
   },
 }
+import { AnnouncementMarquee } from "@/components/announcement-marquee"
 import { CategoryTiles } from "@/components/category-tiles"
 import { PopularPicks } from "@/components/popular-picks"
 import { BakeryFeature } from "@/components/bakery-feature"
@@ -38,6 +39,7 @@ import { VisitUs } from "@/components/visit-us"
 export default function Home() {
   return (
     <main id="main-content">
+      <AnnouncementMarquee />
       <Hero />
       <CategoryTiles />
       <PopularPicks />

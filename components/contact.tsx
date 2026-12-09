@@ -3,6 +3,7 @@
 import { Clock, MapPin, Phone, Mail, Instagram, Navigation } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/language-context'
 import { OrderButton } from './order-button'
+import { CLOSURE_ACTIVE, getClosureCopy } from '@/lib/closure'
 
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=TaiwanWay+26+South+St+Middletown+NY+10940'
 
@@ -18,8 +19,12 @@ export function Contact() {
       es: 'Ven por un tazón de fideos, un té artesanal o snacks de Taiwán — en tienda, a domicilio o llámanos.',
     }[lang],
     hours: { zh: '營業時間', en: 'Hours', es: 'Horario' }[lang],
-    hoursVal: { zh: '週一 · 二 · 三 · 五 · 六　11:00am – 7:00pm', en: 'Mon · Tue · Wed · Fri · Sat　11:00am – 7:00pm', es: 'Lun · Mar · Mié · Vie · Sáb　11:00am – 7:00pm' }[lang],
-    closed: { zh: '週四 · 日 公休', en: 'Closed Thu · Sun', es: 'Cerrado Jue · Dom' }[lang],
+    hoursVal: CLOSURE_ACTIVE
+      ? getClosureCopy(lang).hoursTitle
+      : { zh: '週一 · 二 · 三 · 五 · 六　11:00am – 7:00pm', en: 'Mon · Tue · Wed · Fri · Sat　11:00am – 7:00pm', es: 'Lun · Mar · Mié · Vie · Sáb　11:00am – 7:00pm' }[lang],
+    closed: CLOSURE_ACTIVE
+      ? getClosureCopy(lang).hoursNote
+      : { zh: '週四 · 日 公休', en: 'Closed Thu · Sun', es: 'Cerrado Jue · Dom' }[lang],
     address: { zh: '地址', en: 'Address', es: 'Dirección' }[lang],
     phone: { zh: '電話', en: 'Phone', es: 'Teléfono' }[lang],
     email: { zh: '電子郵件', en: 'Email', es: 'Correo' }[lang],

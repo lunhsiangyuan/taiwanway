@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/lib/i18n/language-context'
 import { getPostBySlug } from '../posts'
+import { CLOSURE_ACTIVE, getClosureCopy } from '@/lib/closure'
 
 const SLUG = 'why-our-pineapple-cake-uses-winter-melon'
 
@@ -81,11 +82,13 @@ export function PineappleCakePostClient() {
             </p>
             <p className="font-body text-sm text-muted-foreground mb-4">
               TaiwanWay · 26 South St, Middletown, NY 10940 ·{' '}
-              {language === 'zh'
-                ? '週一、二、三、五、六 11AM–7PM'
-                : language === 'es'
-                  ? 'Lun / Mar / Mié / Vie / Sáb 11AM–7PM'
-                  : 'Mon / Tue / Wed / Fri / Sat 11AM–7PM'}
+              {CLOSURE_ACTIVE
+                ? getClosureCopy(language).hoursTitle
+                : language === 'zh'
+                  ? '週一、二、三、五、六 11AM–7PM'
+                  : language === 'es'
+                    ? 'Lun / Mar / Mié / Vie / Sáb 11AM–7PM'
+                    : 'Mon / Tue / Wed / Fri / Sat 11AM–7PM'}
             </p>
             <Link
               href="/blog"

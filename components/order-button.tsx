@@ -4,6 +4,7 @@ import { ChevronDown, Truck } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/lib/i18n/language-context'
+import { CLOSURE_ACTIVE, getClosureCopy } from '@/lib/closure'
 import { cn } from '@/lib/utils'
 
 export const UBER_URL = 'https://www.ubereats.com/store/taiwanway-middletown/sELndOIGX42P7drGC5jC1A'
@@ -25,7 +26,8 @@ type OrderButtonProps = {
 }
 
 /**
- * 共用「線上訂餐」按鈕 — 單顆磚紅品牌色。
+ * 共用「線上訂餐」按鈕。
+ * CLOSURE_ACTIVE 為 true 時（目前狀態）停用成灰色「暫停接單」，不可點。
  * UBER_ENABLED 為 true 時展開 Uber Eats / DoorDash 下拉；
  * 為 false 時（目前狀態）只剩 DoorDash，直接連出去不再顯示下拉。
  * 全站（Header／菜單／聯絡）統一使用，確保視覺一致。
@@ -39,6 +41,23 @@ export function OrderButton({
 }: OrderButtonProps) {
   const { language } = useLanguage()
   const label = language === 'zh' ? '線上訂餐' : language === 'es' ? 'Pedir en línea' : 'Order Online'
+
+  // 暫停營業期間：按鈕留在原位但灰掉停用，避免客人以為網站壞了
+  if (CLOSURE_ACTIVE) {
+    return (
+      <Button
+        disabled
+        className={cn(
+          'bg-muted text-muted-foreground font-body font-semibold rounded-full flex items-center justify-center gap-1.5 cursor-not-allowed disabled:opacity-100',
+          fullWidth && 'w-full',
+          className
+        )}
+      >
+        {showIcon && <Truck className="h-4 w-4" />}
+        {getClosureCopy(language).orderPaused}
+      </Button>
+    )
+  }
 
   // 只剩 DoorDash 一個平台，不需要下拉選單，直接連出去
   if (!UBER_ENABLED) {

@@ -130,3 +130,46 @@
   pointer-events: none;
   z-index: 1;
 }
+
+/* 店休公告跑馬燈（components/announcement-marquee.tsx） */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  padding-inline: 2rem;
+  white-space: nowrap;
+}
+
+/* 使用者偏好減少動態效果：不滾動，改成靜態置中、允許換行 */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    width: 100%;
+    animation: none;
+    justify-content: center;
+  }
+
+  .marquee-item {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .marquee-item[aria-hidden='true'] {
+    display: none;
+  }
+}

@@ -4,6 +4,7 @@ import { useLanguage } from '@/lib/i18n/language-context'
 import Link from 'next/link'
 import Image from 'next/image'
 import { DOORDASH_URL } from '@/components/order-button'
+import { CLOSURE_ACTIVE, getClosureCopy } from '@/lib/closure'
 
 const copy = {
   eyebrow: { zh: '台式咖啡館 · 紐約 Middletown', en: 'Taiwanese Café · Middletown, NY', es: 'Café taiwanés · Middletown, NY' },
@@ -58,14 +59,24 @@ export function Hero() {
               {copy.description[lang]}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={DOORDASH_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-cream px-7 py-3.5 font-body text-base font-semibold text-primary shadow-lg transition-colors hover:bg-secondary"
-              >
-                {copy.order[lang]}
-              </a>
+              {/* 暫停營業期間：訂餐鈕留在原位但灰掉停用 */}
+              {CLOSURE_ACTIVE ? (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex cursor-not-allowed items-center rounded-full bg-white/25 px-7 py-3.5 font-body text-base font-semibold text-white/80 shadow-lg backdrop-blur-sm"
+                >
+                  {getClosureCopy(lang).orderPaused}
+                </span>
+              ) : (
+                <a
+                  href={DOORDASH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-full bg-cream px-7 py-3.5 font-body text-base font-semibold text-primary shadow-lg transition-colors hover:bg-secondary"
+                >
+                  {copy.order[lang]}
+                </a>
+              )}
               <Link
                 href="/menu"
                 className="inline-flex items-center rounded-full border-2 border-white/90 px-7 py-3 font-body text-base font-semibold text-white transition-colors hover:bg-white hover:text-primary"

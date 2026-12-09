@@ -4,6 +4,7 @@ import { useLanguage } from '@/lib/i18n/language-context'
 import Image from 'next/image'
 import { MapPin, Phone, Clock } from 'lucide-react'
 import type { Language } from '@/lib/i18n/translations'
+import { CLOSURE_ACTIVE, getClosureCopy } from '@/lib/closure'
 
 const DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&destination=26+South+St+Middletown+NY+10940'
 
@@ -59,11 +60,21 @@ export function VisitUs() {
             <li className="flex gap-3">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
               <span>
-                {t('contact.schedule')}
-                <br />
-                <span className="font-semibold">{t('contact.time')}</span>
-                <br />
-                <span className="text-muted-foreground">{t('contact.closed')}</span>
+                {CLOSURE_ACTIVE ? (
+                  <>
+                    <span className="font-semibold">{getClosureCopy(lang).hoursTitle}</span>
+                    <br />
+                    <span className="text-muted-foreground">{getClosureCopy(lang).hoursNote}</span>
+                  </>
+                ) : (
+                  <>
+                    {t('contact.schedule')}
+                    <br />
+                    <span className="font-semibold">{t('contact.time')}</span>
+                    <br />
+                    <span className="text-muted-foreground">{t('contact.closed')}</span>
+                  </>
+                )}
               </span>
             </li>
             <li className="flex gap-3">

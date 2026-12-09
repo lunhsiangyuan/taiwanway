@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Instagram, MapPin, Phone, Clock } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/language-context'
+import { CLOSURE_ACTIVE, getClosureCopy } from '@/lib/closure'
 
 export function Footer() {
   const { language } = useLanguage()
@@ -11,11 +12,15 @@ export function Footer() {
 
   const cafeName = lang === 'zh' ? 'TaiwanWay 臺灣味' : 'TaiwanWay'
   const blogLabel = lang === 'zh' ? '部落格' : 'Blog'
-  const hoursLabel =
-    lang === 'zh' ? '週一 · 二 · 三 · 五 · 六　11:00am – 7:00pm'
+  const closure = getClosureCopy(lang)
+  // 暫停營業期間用公告取代營業時間，避免客人照原時間撲空
+  const hoursLabel = CLOSURE_ACTIVE
+    ? closure.hoursTitle
+    : lang === 'zh' ? '週一 · 二 · 三 · 五 · 六　11:00am – 7:00pm'
       : 'Mon · Tue · Wed · Fri · Sat　11:00am – 7:00pm'
-  const closedNote =
-    lang === 'zh' ? '週四 · 日 公休'
+  const closedNote = CLOSURE_ACTIVE
+    ? closure.hoursNote
+    : lang === 'zh' ? '週四 · 日 公休'
       : lang === 'es' ? 'Cerrado Jue · Dom'
         : 'Closed Thu · Sun'
 

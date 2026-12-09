@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/lib/i18n/language-context'
 import { UBER_ENABLED, UBER_URL, DOORDASH_URL } from '@/components/order-button'
+import { CLOSURE_ACTIVE, getClosureCopy } from '@/lib/closure'
 import { cn } from '@/lib/utils'
 
 const navItems = [
@@ -34,6 +35,7 @@ export function Header() {
   const { language, setLanguage, t } = useLanguage()
 
   const orderLabel = language === 'zh' ? '線上訂餐' : language === 'es' ? 'Pedir en línea' : 'Order Online'
+  const closure = getClosureCopy(language)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -116,8 +118,15 @@ export function Header() {
 
           {/* 右：點餐（桌機） */}
           <div className="hidden md:flex md:justify-self-end">
-              {/* Order CTA — 線上訂餐（Uber Eats 暫停中，只剩 DoorDash 直連） */}
-              {!UBER_ENABLED ? (
+              {/* Order CTA — 暫停營業期間灰掉停用；營業時 Uber Eats 暫停中，只剩 DoorDash 直連 */}
+              {CLOSURE_ACTIVE ? (
+                <Button
+                  disabled
+                  className="bg-muted text-muted-foreground font-body font-semibold rounded-full px-5 flex items-center gap-1.5 cursor-not-allowed disabled:opacity-100"
+                >
+                  🛵 {closure.orderPaused}
+                </Button>
+              ) : !UBER_ENABLED ? (
                 <Button
                   asChild
                   className="bg-primary text-primary-foreground hover:bg-primary/90 font-body font-semibold rounded-full px-5 flex items-center gap-1.5"
@@ -210,7 +219,14 @@ export function Header() {
                     </Link>
                   ))}
                   <div className="mt-4">
-                    {!UBER_ENABLED ? (
+                    {CLOSURE_ACTIVE ? (
+                      <Button
+                        disabled
+                        className="w-full bg-muted text-muted-foreground font-body font-semibold rounded-full flex items-center justify-center gap-1.5 cursor-not-allowed disabled:opacity-100"
+                      >
+                        🛵 {closure.orderPaused}
+                      </Button>
+                    ) : !UBER_ENABLED ? (
                       <Button
                         asChild
                         className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-body font-semibold rounded-full flex items-center justify-center gap-1.5"
